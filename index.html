@@ -1,44 +1,150 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-  <meta charset="UTF-8">
-  <title>موقعي الكروي</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: white;
-      text-align: center;
-    }
-    header {
-      background: #020617;
-      padding: 20px;
-      font-size: 24px;
-      font-weight: bold;
-    }
-    .box {
-      background: #1e293b;
-      margin: 20px;
-      padding: 20px;
-      border-radius: 12px;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>كورة المغرب | أخبار الكرة العالمية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Tahoma', sans-serif;
+  background: #020617;
+  color: #fff;
+}
+
+header {
+  background: linear-gradient(90deg, #006233, #00a859);
+  padding: 18px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 15px;
+}
+
+.section {
+  margin-top: 30px;
+}
+
+.section h2 {
+  border-right: 5px solid #00ff88;
+  padding-right: 10px;
+  font-size: 20px;
+}
+
+.news {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 15px;
+}
+
+.card {
+  background: #020617;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.card .content {
+  padding: 12px;
+}
+
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+  background: #020617;
+  font-size: 13px;
+  color: #94a3b8;
+}
+</style>
 </head>
+
 <body>
 
-<header>⚽ موقعي الكروي</header>
+<header>
+⚽ كورة المغرب – أخبار الكرة العالمية
+</header>
 
-<div class="box">
-  <h2>مرحبا بيك</h2>
-  <p>هاد موقع كروي بسيط وغادي نطوّروه شوية بشوية</p>
+<div class="container">
+
+<div class="section">
+<h2>📰 آخر الأخبار</h2>
+<div class="news" id="news"></div>
 </div>
 
-<div class="box">
-  <h3>🔥 أخبار الكرة</h3>
-  <p>قريباً…</p>
+<div class="section">
+<h2>🔁 انتقالات اللاعبين</h2>
+<div class="news" id="transfers"></div>
 </div>
+
+</div>
+
+<footer>
+© 2026 – كورة المغرب 🇲🇦
+</footer>
+
+<script>
+// 🔗 رابط webhook ديال n8n (نبدلوه من بعد)
+const API_URL = "https://YOUR-N8N-WEBHOOK-URL";
+
+// جلب الأخبار
+async function loadData() {
+  try {
+    const res = await fetch(API_URL);
+    const data = await res.json();
+
+    document.getElementById("news").innerHTML =
+      data.news.map(n => `
+        <div class="card">
+          <img src="${n.image}">
+          <div class="content">
+            <h3>${n.title}</h3>
+            <p>${n.summary}</p>
+          </div>
+        </div>
+      `).join("");
+
+    document.getElementById("transfers").innerHTML =
+      data.transfers.map(t => `
+        <div class="card">
+          <div class="content">
+            <h3>${t.player}</h3>
+            <p>${t.details}</p>
+          </div>
+        </div>
+      `).join("");
+
+  } catch (e) {
+    console.log("خطأ في جلب الأخبار");
+  }
+}
+
+// تحديث تلقائي كل 5 دقائق
+loadData();
+setInterval(loadData, 300000);
+</script>
 
 </body>
 </html>
