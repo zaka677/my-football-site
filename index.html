@@ -145,6 +145,22 @@ async function loadData() {
 loadData();
 setInterval(loadData, 300000);
 </script>
-
+<script>
+fetch("PUT_WEBHOOK_URL_HERE")
+  .then(res => res.json())
+  .then(data => {
+    let container = document.getElementById("news");
+    container.innerHTML = "";
+    data.forEach(item => {
+      container.innerHTML += `
+        <div class="card">
+          <span class="badge">${item.league}</span>
+          <h3>${item.title}</h3>
+          <p>${item.content}</p>
+        </div>
+      `;
+    });
+  });
+</script>
 </body>
 </html>
